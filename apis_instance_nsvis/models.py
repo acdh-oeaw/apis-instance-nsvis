@@ -280,6 +280,18 @@ class Annotation(AbstractEntity, Entity, VersionMixin):
         return myimgproxy.crop(self.magazine_page.imgproxypath, width, height, x, y)
 
 
+class ResearchSources(SimpleLabelModel, VersionMixin):
+    class Meta(SimpleLabelModel.Meta):
+        verbose_name = _("research source")
+        verbose_name_plural = _("research sources")
+
+
+class Literature(SimpleLabelModel, VersionMixin):
+    class Meta(SimpleLabelModel.Meta):
+        verbose_name = _("literature")
+        verbose_name_plural = _("literatures")
+
+
 auditlog.register(SpecialArea, serialize_data=True)
 auditlog.register(Person, serialize_data=True)
 auditlog.register(Place, serialize_data=True)
@@ -287,6 +299,8 @@ auditlog.register(Institution, serialize_data=True)
 auditlog.register(EducationType, serialize_data=True)
 auditlog.register(ProfessionType, serialize_data=True)
 auditlog.register(Annotation, serialize_data=True)
+auditlog.register(ResearchSources, serialize_data=True)
+auditlog.register(Literature, serialize_data=True)
 
 
 class TimespanMixin(models.Model):
