@@ -157,9 +157,11 @@ class Person(AbstractEntity, VersionMixin, MongoDbDataMixin, E21_Person):
                 "type": "string",
             }
         }
-    research_sources = JSONEditorField(schema=sources_schema, options=options, null=True, verbose_name=_("Research sources"))
+    research_sources = JSONEditorField(schema=sources_schema, options=options, null=True, verbose_name=_("Research sources"), editable=False)
     other_sources = JSONEditorField(schema=sources_schema, options=options, null=True, verbose_name=_("Other sources"))
-    literature = JSONEditorField(schema=sources_schema, options=options, null=True, verbose_name=_("Literature"))
+    literature = JSONEditorField(schema=sources_schema, options=options, null=True, verbose_name=_("Literature"), editable=False)
+    research_sources_new = models.ManyToManyField("ResearchSources", null=True, blank=True, verbose_name=_("research sources"))
+    literature_new = models.ManyToManyField("Literature", null=True, blank=True, verbose_name=_("literature"))
 
     class Choices(models.TextChoices):
         YES = "YES", _("Yes")
