@@ -1,6 +1,7 @@
 from datetime import date
 
 import django_tables2 as tables
+from django.utils.translation import gettext_lazy as _
 
 from apis_core.generic.tables import GenericTable
 from apis_core.relations.tables import RelationsListTable
@@ -126,3 +127,11 @@ class MagazineIssueTable(GenericTable):
             for annotation in page.annotation_set.all():
                 depicted |= set(annotation.depicted)
         return ", ".join(depicted)
+
+
+class LiteratureTable(GenericTable):
+    persons = tables.TemplateColumn(template_code="{{ record.person_set.count }}", orderable=False, verbose_name=_("persons"))
+
+
+class ResearchSourcesTable(GenericTable):
+    persons = tables.TemplateColumn(template_code="{{ record.person_set.count }}", orderable=False, verbose_name=_("persons"))
