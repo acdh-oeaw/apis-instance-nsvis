@@ -1,0 +1,9 @@
+{% extends "generic/partials/genericmodel_card_table.html" %}
+
+{% block genericmodel.table-content.model-dict %}
+{{ block.super }}
+<tr>
+  <th>Persons</th>
+  <td>{% for person in object.person_set.all %}<a href="{{ person.get_absolute_url }}">{{ person }}</a>, {% endfor %}</td>
+</tr>
+{% endblock %}
